@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Food Manda | Elite Pakistan</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+
+    <style>
+
+        :root { --gold: #d4af37; --dark: #050505; --gray: #111111; --white: #ffffff; --red: #ff4d4d; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body { font-family: 'Montserrat', sans-serif; background: var(--dark); color: var(--white); scroll-behavior: smooth; overflow-x: hidden; }
+
+
+
+        /* --- Navigation --- */
+
+        nav { position: fixed; width: 100%; padding: 15px 8%; display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.95); z-index: 1000; border-bottom: 1px solid var(--gold); }
+
+        .logo { font-family: 'Playfair Display'; font-size: 2rem; color: var(--gold); cursor: pointer; letter-spacing: 2px; }
+
+        .nav-right { display: flex; gap: 25px; align-items: center; }
+
+        .nav-link { color: white; text-decoration: none; font-size: 0.85rem; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
+
+        .nav-link:hover { color: var(--gold); }
+
+
+
+        /* --- Global Layout --- */
+
+        .page { display: none; padding: 120px 8% 60px; min-height: 100vh; animation: fadeIn 0.5s ease; }
+
+        .active-page { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+
+
+        /* --- Our Story Section --- */
+
+        .story-flex { display: flex; align-items: center; gap: 50px; background: var(--gray); padding: 40px; border-radius: 20px; border: 1px solid var(--gold); margin-top: 20px; }
+
+        .story-img { width: 45%; border-radius: 15px; border: 2px solid var(--gold); box-shadow: 0 0 20px rgba(212,175,55,0.3); }
+
+        .story-content { width: 55%; }
+
+        .story-content h2 { font-family: 'Playfair Display'; color: var(--gold); font-size: 2.5rem; margin-bottom: 20px; }
+
+        .story-content p { font-size: 1.1rem; line-height: 1.8; margin-bottom: 15px; }
+
+
+
+        /* --- Hero --- */
+
+        .hero { height: 60vh; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; text-align: center; }
+
+        .hero h1 { font-family: 'Playfair Display'; font-size: 4rem; color: var(--gold); }
+
+
+
+        /* --- Grids & Cards --- */
+
+        .section-title { font-family: 'Playfair Display'; font-size: 2.2rem; border-left: 5px solid var(--gold); padding-left: 20px; margin: 60px 0 30px; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 25px; }
+
+        .card { background: var(--gray); border-radius: 12px; border: 1px solid #222; overflow: hidden; transition: 0.4s; cursor: pointer; }
+
+        .card:hover { border-color: var(--gold); transform: translateY(-5px); box-shadow: 0 10px 20px rgba(212,175,55,0.1); }
+
+        .card img { width: 100%; height: 200px; object-fit: cover; }
+
+        .card-body { padding: 18px; }
+
+        .new-price { color: var(--gold); font-weight: bold; font-size: 1.1rem; }
+
+        /* --- Sidebar --- */
+        #order-sidebar { position: fixed; top: 0; right: -100%; width: 380px; height: 100%; background: #080808; border-left: 2px solid var(--gold); z-index: 5000; transition: 0.5s; padding: 50px 30px; box-shadow: -10px 0 50px rgba(0,0,0,0.9); }
+        #order-sidebar.active { right: 0; }
+        .sidebar-close { position: absolute; top: 20px; left: 20px; color: var(--gold); font-size: 1.5rem; cursor: pointer; }
+
+        /* --- Tracking Page --- */
+        .track-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-top: 40px; }
+        .road-box { height: 350px; background: #0a0a0a; border: 1px solid var(--gold); border-radius: 20px; position: relative; overflow: hidden; }
+        .road-line { position: absolute; bottom: 80px; width: 200%; height: 4px; background: repeating-linear-gradient(90deg, var(--gold) 0, var(--gold) 40px, transparent 40px, transparent 80px); animation: moveRoad 1s linear infinite; }
+        @keyframes moveRoad { from { transform: translateX(0); } to { transform: translateX(-80px); } }
+        .bike { position: absolute; bottom: 85px; left: 20%; font-size: 4rem; color: var(--gold); animation: bikeBounce 0.4s infinite alternate; }
+        @keyframes bikeBounce { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+
+        .chat-box { height: 350px; background: #0a0a0a; border: 1px solid var(--gold); border-radius: 20px; display: flex; flex-direction: column; }
+        .chat-messages { flex: 1; padding: 20px; overflow-y: auto; }
+        .msg { margin-bottom: 15px; padding: 10px 15px; border-radius: 10px; font-size: 0.9rem; max-width: 80%; }
+        .rider { background: #1a1a1a; align-self: flex-start; }
+        .user { background: var(--gold); color: black; align-self: flex-end; margin-left: auto; }
+
+       
+
+
+         /* City Golden Hover */
+
+        .city-card { border: 2px solid transparent; transition: 0.3s; }
+
+        .city-card:hover { border-color: var(--gold) !important; box-shadow: 0 0 15px var(--gold); }
+
+
+
+        /* --- Forms & Buttons --- */
+
+        input, select, textarea { width: 100%; padding: 12px; margin-bottom: 15px; background: #000; border: 1px solid #333; color: white; border-radius: 5px; outline: none; }
+
+        .btn-order { background: var(--gold); color: black; border: none; padding: 12px; width: 100%; font-weight: bold; cursor: pointer; border-radius: 5px; transition: 0.3s; margin-top: 10px; }
+
+        .btn-order:hover { background: #fff; }
+
+        /*--- Footer ---*/
+        /* --- Tracker --- */
+        #chat-stream { display: flex; flex-direction: column; gap: 10px; }
+        .msg { padding: 10px; border-radius: 8px; max-width: 80%; font-size: 0.9rem; }
+        .msg.rider { background: #222; align-self: flex-start; }
+        .msg.user { background: var(--gold); color: black; align-self: flex-end; font-weight: 600; }
+
+
+
+        /* FAQ */
+
+        .faq-item { background: #111; margin-bottom: 10px; padding: 15px; border-radius: 8px; border-left: 3px solid var(--gold); }
+
+        .faq-item h4 { color: var(--gold); margin-bottom: 5px; }
+
+
+
+        footer { background: #000; padding: 80px 8% 40px; border-top: 1px solid var(--gold); margin-top: 100px; }
+
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+
+        #notif { display: none; position: fixed; top: 20px; right: 20px; background: var(--gold); color: black; padding: 15px 30px; border-radius: 5px; font-weight: bold; z-index: 4000; }
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <div id="notif">Success!</div>
+
+   <div id="order-sidebar" style="position: fixed; top: 0; right: -400px; width: 350px; height: 100%; background: #111; border-left: 2px solid #d4af37; z-index: 5000; transition: 0.5s; padding: 30px; box-shadow: -10px 0 20px rgba(0,0,0,0.8); overflow-y: auto;">
+    <span onclick="document.getElementById('order-sidebar').style.right='-400px'" style="color: #d4af37; cursor: pointer; float: right; font-size: 1.5rem;">&times;</span>
+    <h2 style="color: #d4af37; font-family: 'Playfair Display'; margin-bottom: 20px;">Checkout</h2>
+    <div id="item-info"></div>
+    <hr style="border: 0.5px solid #333; margin: 20px 0;">
+    
+    <label>Delivery Address</label>
+    <input type="text" placeholder="Enter full address" id="order-addr">
+    
+    <label>Payment Method</label>
+    <select id="pay-method" onchange="toggleCardDetails()" style="margin-bottom: 10px;">
+        <option value="cod">Cash on Delivery</option>
+        <option value="card">Credit/Debit Card</option>
+    </select>
+
+    <div id="card-details" style="display: none;">
+        <input type="text" placeholder="Card Number (16 Digits)" maxlength="16">
+        <input type="password" id="pincode" placeholder="4-Digit PIN" maxlength="4">
+    </div>
+
+    <button class="btn-order" onclick="processOrder()">CONFIRM ORDER</button>
+</div>
+
+<div id="tracking-screen" class="page" style="display:none; padding-top: 100px;">
+    <h2 class="section-title">Order Tracking - <span id="track-id" style="color:#fff;">#FM-9928</span></h2>
+    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+        <div style="flex: 2; background: #111; height: 400px; border-radius: 15px; border: 1px solid #d4af37; position: relative; overflow: hidden;">
+            <div id="bike-container" style="position: absolute; bottom: 50px; left: 0; transition: 10s linear; width: 100%;">
+                <i class="fas fa-motorcycle" style="color: #d4af37; font-size: 2.5rem; filter: drop-shadow(0 0 10px #d4af37);"></i>
+                <div style="width: 100%; border-bottom: 2px dashed #333; margin-top: 10px;"></div>
+            </div>
+            <p style="text-align: center; margin-top: 20px; color: #d4af37; font-weight: bold;">Rider is on the way to your location...</p>
+        </div>
+        
+        <div style="flex: 1; min-width: 300px; background: #111; height: 400px; border-radius: 15px; border: 1px solid #333; display: flex; flex-direction: column;">
+            <div style="background: #222; padding: 15px; border-radius: 15px 15px 0 0; color: #d4af37; font-weight: bold; border-bottom: 1px solid #d4af37;">Chat with Rider</div>
+            <div id="chat-stream" style="flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;">
+                <div class="msg rider">Hello! I have picked up your order.</div>
+            </div>
+            <div style="padding: 10px; display: flex; gap: 5px;">
+                <input type="text" id="user-msg" placeholder="Type message..." style="margin-bottom: 0;">
+                <button onclick="sendMessage()" style="background: #d4af37; border: none; padding: 0 15px; border-radius: 5px; cursor: pointer;"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<nav>
+    <div class="logo" onclick="switchPage('home')">FOOD MANDA</div>
+    <div class="nav-right">
+        <span class="nav-link" onclick="switchPage('story')">Our Story</span>
+        <span class="nav-link" onclick="switchPage('login-page')">Login</span>
+        <span class="nav-link" onclick="switchPage('signup-page')">Sign Up</span>
+    </div>
+</nav>
+
+ 
+
+    <div id="home" class="page active-page">
+
+        <div class="hero"><h1>Experience The Taste of Elite Pakistan</h1></div>
+
+
+
+        <h2 class="section-title">Manda Mart | Essentials</h2>
+
+        <div class="grid" id="mart-grid"></div>
+
+
+
+        <h2 class="section-title">Exclusive Cuisines</h2>
+
+        <div class="grid" id="cuisine-grid"></div>
+
+
+
+        <h2 class="section-title">Partner Restaurants</h2>
+
+        <div class="grid" id="top-res-grid"></div>
+
+
+
+        <h2 class="section-title">Popular Cities</h2>
+
+        <div class="grid" id="city-grid"></div>
+
+
+        <h2 class="section-title">Reserve A Table</h2>
+
+<div style="
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.5)), 
+                url('https://t4.ftcdn.net/jpg/08/27/88/35/360_F_827883536_JLRTAp3i2Qjhk5NS7VZNU0fhTI7qdUXh.jpg'); 
+    background-size: cover; 
+    background-position: center; 
+    padding: 60px 40px; 
+    border-radius: 20px; 
+    border: 1px solid var(--gold);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    margin-bottom: 50px;">
+
+    <form onsubmit="event.preventDefault(); alert('Luxury Reservation Request Received! Hum aapsay WhatsApp par mazeed details ke liye jald raabta karenge.');">
+        
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:20px;">
+            
+            <div>
+                <label style="color: var(--gold); font-size: 0.75rem; letter-spacing: 1px; margin-bottom: 8px; display: block;">SELECT CITY</label>
+                <select required style="background: rgba(0,0,0,0.7); border: 1px solid #444;">
+                    <option value="">Choose City</option>
+                    <option>Karachi</option>
+                    <option>Lahore</option>
+                    <option>Islamabad</option>
+                    <option>Faisalabad</option>
+                </select>
+            </div>
+
+            <div>
+                <label style="color: var(--gold); font-size: 0.75rem; letter-spacing: 1px; margin-bottom: 8px; display: block;">SPECIFIC AREA</label>
+                <input type="text" placeholder="e.g. DHA, Bahria, Gulberg" required style="background: rgba(0,0,0,0.7); border: 1px solid #444;">
+            </div>
+
+            <div>
+                <label style="color: var(--gold); font-size: 0.75rem; letter-spacing: 1px; margin-bottom: 8px; display: block;">OCCASION TYPE</label>
+                <select required style="background: rgba(0,0,0,0.7); border: 1px solid #444;">
+                    <option value="">Reservation for?</option>
+                    <option>Business Meeting</option>
+                    <option>Dinner</option>
+                    <option>Birthday Celebration</option>
+                    <option>Family Gathering</option>
+                    <option>Anniversary</option>
+                </select>
+            </div>
+
+            <div>
+                <label style="color: var(--gold); font-size: 0.75rem; letter-spacing: 1px; margin-bottom: 8px; display: block;">CHOOSE DATE</label>
+                <input type="date" required style="background: rgba(0,0,0,0.7); border: 1px solid #444;">
+            </div>
+
+            <div>
+                <label style="color: var(--gold); font-size: 0.75rem; letter-spacing: 1px; margin-bottom: 8px; display: block;">TIME OF DAY</label>
+                <select required style="background: rgba(0,0,0,0.7); border: 1px solid #444;">
+                    <option value="">Select Shift</option>
+                    <option>Morning (Breakfast/Brunch)</option>
+                    <option>Afternoon (Lunch)</option>
+                    <option>Night (Dinner)</option>
+                </select>
+            </div>
+
+            <div>
+                <label style="color: var(--gold); font-size: 0.75rem; letter-spacing: 1px; margin-bottom: 8px; display: block;">EXACT TIME</label>
+                <input type="time" required style="background: rgba(0,0,0,0.7); border: 1px solid #444;">
+            </div>
+
+        </div>
+        <div style="text-align: center; margin-top: 30px;">
+            <p style="color: #aaa; font-size: 0.85rem; margin-bottom: 15px;">
+                <i class="fab fa-whatsapp" style="color: #25D366;"></i> 
+                Form fill karne ke baad aapsay <b>WhatsApp</b> par mazeed details ke liye raabta kiya jayega.
+            </p>
+            <button type="submit" class="btn-order" style="max-width: 300px; font-size: 1.1rem; height: 55px; box-shadow: 0 5px 15px rgba(212,175,55,0.3);">
+                CONFIRM RESERVATION
+            </button>
+        </div>
+    </form>
+</div>
+
+      <h2 class="section-title">Become a Rider</h2>
+
+<div id="rider-gold-popup" style="
+    display: none; 
+    position: fixed; 
+    top: 20px; 
+    left: 50%; 
+    transform: translateX(-50%); 
+    background: #000; 
+    color: #d4af37; 
+    padding: 15px 30px; 
+    border: 2px solid #d4af37; 
+    border-radius: 50px; 
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.5); 
+    z-index: 10000; 
+    font-weight: bold; 
+    text-align: center; 
+    min-width: 320px;
+    font-family: sans-serif;">
+    <i class="fab fa-whatsapp" style="margin-right: 10px; color: #25D366;"></i>
+    Application Received! We will contact you shortly.
+</div>
+
+<div style="
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),  /* Darkness kam ki hai taake image bright dikhe */
+                url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=1200'); 
+    background-size: cover; 
+    background-position: center; 
+    padding: 60px 40px; 
+    border-radius: 20px; 
+    border: 1px solid var(--gold);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    margin-bottom: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;">
+
+    <i class="fas fa-motorcycle" style="font-size: 3.5rem; color: var(--gold); margin-bottom: 20px; filter: drop-shadow(0 0 10px rgba(212,175,55,0.5));"></i>
+    
+    <p style="color: white; margin-bottom: 30px; font-weight: 300; letter-spacing: 1px;">Join our elite delivery fleet and start earning today.</p>
+
+    <form onsubmit="event.preventDefault(); showRiderNotification();" style="width: 100%; max-width: 800px;">
+        
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:20px;">
+            
+            <input type="text" placeholder="Full Name" required 
+                style="background: rgba(0,0,0,0.7); border: 1px solid #444; color: white; padding: 12px; border-radius: 8px;">
+
+            <input type="tel" placeholder="WhatsApp Number" required 
+                style="background: rgba(0,0,0,0.7); border: 1px solid #444; color: white; padding: 12px; border-radius: 8px;">
+
+            <input type="text" placeholder="CNIC Number" required 
+                style="background: rgba(0,0,0,0.7); border: 1px solid #444; color: white; padding: 12px; border-radius: 8px;">
+
+            <select required style="background: rgba(0,0,0,0.7); border: 1px solid #444; color: white; padding: 12px; border-radius: 8px;">
+                <option value="">Select City</option>
+                <option>Karachi</option>
+                <option>Lahore</option>
+                <option>Islamabad</option>
+                <option>Multan</option>
+            </select>
+
+            <input type="text" placeholder="Area" required 
+                style="background: rgba(0,0,0,0.7); border: 1px solid #444; color: white; padding: 12px; border-radius: 8px;">
+            
+            <input type="text" placeholder="Bike Model & Year" required 
+                style="background: rgba(0,0,0,0.7); border: 1px solid #444; color: white; padding: 12px; border-radius: 8px;">
+
+        </div>
+
+        <div style="margin-top: 30px;">
+            <button type="submit" class="btn-order" style="min-width: 250px; height: 50px; font-size: 1rem; cursor: pointer;">
+                APPLY NOW
+            </button>
+        </div>
+    </form>
+</div>
+
+<style>
+    @keyframes fadeInDownCustom {
+        from { opacity: 0; top: -100px; }
+        to { opacity: 1; top: 20px; }
+    }
+    @keyframes fadeUpCustom {
+        from { opacity: 1; top: 20px; }
+        to { opacity: 0; top: -100px; }
+    }
+</style>
+
+
+<script>
+function showRiderNotification() {
+    const popup = document.getElementById('rider-gold-popup');
+    
+    // Popup show karein aur animation lagayein
+    popup.style.display = 'block';
+    popup.style.animation = 'fadeInDownCustom 0.5s ease forwards';
+
+    // 4 seconds baad popup ko wapis bhejein
+    setTimeout(() => {
+        popup.style.animation = 'fadeUpCustom 0.5s ease forwards';
+        setTimeout(() => {
+            popup.style.display = 'none';
+        }, 500);
+    }, 4000);
+}
+</script>
+
+
+
+        <h2 class="section-title">Frequently Asked Questions</h2>
+
+        <div class="faq-container">
+
+            <div class="faq-item"><h4>How long does delivery take?</h4><p>Typically 30-45 minutes depending on your location.</p></div>
+
+            <div class="faq-item"><h4>Is there a minimum order?</h4><p>No, we serve all orders with elite care.</p></div>
+
+            <div class="faq-item"><h4>Can I cancel my reservation?</h4><p>Yes, up to 2 hours before the scheduled time.</p></div>
+
+            <div class="faq-item"><h4>Do you offer corporate deals?</h4><p>Yes, for meetings and large events, contact our support.</p></div>
+
+            <div class="faq-item"><h4>Is Momina the owner?</h4><p>Yes, Food Manda is a premium venture by Momina.</p></div>
+
+        </div>
+
+    </div>
+
+     <div id="login-page" class="page">
+    <div style="max-width: 400px; margin: 50px auto; background: #111; padding: 40px; border: 1px solid var(--gold); border-radius: 15px;">
+        <h2 class="section-title" style="margin-top:0; border-left: none; padding-left: 0; text-align: center;">Login</h2>
+        <form onsubmit="event.preventDefault(); alert('Login Successful!'); switchPage('home');">
+            <input type="email" placeholder="Email" required>
+            <input type="password" placeholder="Password" required>
+            <button class="btn-order">Login</button>
+        </form>
+    </div>
+</div>
+
+<div id="signup-page" class="page">
+    <div style="max-width: 400px; margin: 50px auto; background: #111; padding: 40px; border: 1px solid var(--gold); border-radius: 15px;">
+        <h2 class="section-title" style="margin-top:0; border-left: none; padding-left: 0; text-align: center;">Sign Up</h2>
+        <form onsubmit="event.preventDefault(); alert('Account Created!'); switchPage('home');">
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <input type="password" placeholder="Create Password" required>
+            <button class="btn-order">Create Account</button>
+        </form>
+    </div>
+</div>
+
+
+
+    <div id="story" class="page">
+
+        <div class="story-flex">
+
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600" class="story-img" alt="Momina">
+
+            <div class="story-content">
+
+                <h2>Our Story</h2>
+
+                <p>Hello, I am <b>Momina</b>. I started Food Manda with a simple vision: to bring the most elite and authentic tastes of Pakistan to your doorstep with elegance.</p>
+
+                <p>The reason behind this website was to bridge the gap between high-end restaurant quality and home delivery convenience. We believe that food is not just a meal, but an experience that should be shared with love and perfection.</p>
+
+                <p>Thank you for being part of our journey.</p>
+
+                <h3 style="color:var(--gold); font-family: 'Playfair Display';">- Momina</h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div id="menu-page" class="page">
+
+        <button onclick="switchPage('home')" style="background:none; border:1px solid var(--gold); color:var(--gold); padding:8px 15px; cursor:pointer; margin-bottom:20px;"><i class="fas fa-arrow-left"></i> Back</button>
+
+        <h2 id="menu-title" class="section-title"></h2>
+
+        <div class="grid" id="dish-grid"></div>
+
+    </div>
+
+      <footer>
+
+        <div class="footer-grid">
+
+            <div><h2 style="color:var(--gold); font-family:'Playfair Display';">FOOD MANDA</h2><p>Premium flavors by <b>Momina</b>.</p></div>
+
+            <div><h3>Explore</h3><p>Restaurants</p><p>Manda Mart</p><p>Cuisines</p></div>
+
+            <div><h3>Contact</h3><p>Email: support@foodmanda.pk</p><p>Phone: 021-3456789</p></div>
+
+            <div><h3>Owner</h3><p>Momina</p></div>
+
+        </div>
+
+        <div style="text-align:center; margin-top:50px; color:#555;">&copy; 2026 Food Manda Elite. All Rights Reserved.</div>
+
+    </footer>
+
+
+
+    <script>
+
+        const martCats = [
+
+            { name: "Groceries", img: "https://thumbs.dreamstime.com/b/fresh-groceries-shopping-cart-filled-including-vegetables-fruits-drinks-bread-set-against-vibrant-blue-background-359507099.jpg" },
+
+            { name: "Snacks", img: "https://img.freepik.com/premium-photo/colorful-assortment-snacks-purple-background_14117-733289.jpg?semt=ais_hybrid&w=740&q=80" },
+
+            { name: "Beauty & Accessories", img: "https://png.pngtree.com/thumb_back/fh260/background/20241211/pngtree-assorted-makeup-tools-and-products-image_16777009.jpg" },
+
+            { name: "Fresh Vegetables", img: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=400" },
+
+            {name: "Fresh Fruits", img:"https://img.freepik.com/free-vector/hand-drawn-fruits-vegetables-pattern-background_23-2150855720.jpg?semt=ais_rp_50_assets&w=740&q=80"},
+
+            { name: "Chicken & Meats", img: "https://static.vecteezy.com/system/resources/thumbnails/057/422/180/small/a-variety-of-raw-meats-arranged-artistically-with-herbs-and-citrus-for-culinary-presentation-photo.jpeg" }
+
+        ];
+
+
+
+        const martitemData = {
+
+           "Groceries": [
+
+          {n:"Oats", p:650, o:3200, img:"https://www.goodmornings.co.nz/cdn/shop/files/all_3_together.jpg?v=1762284095&width=1445"},
+
+           {n:"Spices", p:2000, o:1000, img:"https://herayspice.com/cdn/shop/files/IMG_2573.jpg?v=1762387380&width=480"},
+
+           {n:"Shredded Cheese", p:1200, o:850, img:"https://i5.walmartimages.com/seo/Great-Value-Finely-Shredded-Fiesta-Blend-Cheese-32-oz-Bag_c86a6ab7-5bba-40e1-a973-5440d577a718.6eac4ee870aeb1731a9e7f91e5149ae7.jpeg"},
+
+           {n:"Pasta bundle", p:1500, o:1000, img:"https://dtxzc45dm1ips.cloudfront.net/wp-content/uploads/2024/06/11071552/3-pasta-packets-bundle-awards-image.webp"},
+
+           {n:"Nescafe Coffe", p:1500, o:1000, img:"https://www.dubaigrocers.com/cdn/shop/files/ne-5fedc7d50f889.jpg?v=1720176657&width=1024"},
+
+           {n:"Instant Nooodles", p:660, o:500, img:"https://nayabazar.pk/images/products/G4Jdv1FXJ1rsusr.webp"},
+
+           {n:"Juices", p:1100, o:850, img:"https://www.coca-cola.com/content/dam/onexp/us/en/brands/simply/simply-juices/simply-juices-plp-hero-desktop.jpg"},
+
+           {n:"Brown Sugar", p:500, o:500, img:"https://www.truestoryorganics.com/wp-content/uploads/2023/07/true-story-organic-brown-sugar-packet.jpg"},
+
+           {n: "Ketchup ", p: 1000, o: 3200, img: "https://www.shangrila.com.pk/images/products/tomato-ketchup/tomato-ketchup-header-m.jpg"},
+
+          {n:"Macaroni", p:760, o:850, img:"https://www.24mycart.pk/cdn/shop/products/1117337-1.jpg?v=1622705305"},
+
+          {n:"Honey", p:550, o:3200, img:"https://www.munrohoney.com/uploads/2021/02/Honey-LiquidBear-375g_1056x1000.png"},
+
+         {n:"Jam", p:550, o:3200, img:"https://thecafesucrefarine.com/wp-content/uploads/2022/03/Strawberry-Raspberry-Lemongrass-Jam-4-768x1152.jpg"},
+
+          {n:"Vital tea", p:1200, o:3200, img:"https://vitalshop.pk/cdn/shop/files/32-min.png?v=1715148094"},
+
+          {n:"Spaghetti", p:570, o:3200, img:"https://bf1af2.akinoncloudcdn.com/products/2024/10/15/170371/12438ee9-1165-42f2-bd6c-fb6209e6e127_size3840_cropCenter.jpg"},
+
+          {n:"Mayonnaise", p:778, o:850, img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSl-dT-9IbCYIuzNG5QJ_PEXo5ZTkpaYI202w&s"},
+
+         {n:"National Chinese Sauces", p:660, o:850, img:"https://cdn.mafrservices.com/sys-master-root/hc3/h3e/47473328816158/130788_main.jpg?im=Resize=400"},
+
+        {n: "Wheat Flour 10kg", p: 1400, o: 1600, img: "https://cdn.mafrservices.com/pim-content/QAT/media/product/1002103/1727672404/1002103_main.jpg?im=Resize=376"},
+
+                {n:"Salt", p:750, o:1600, img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7mjYSPTZ4v3-PWH3sy2Uou4VdspnefxGWLw&s"},
+
+               {n: "Cooking Oil 5L", p: 1500, o: 2800, img: "https://www.seharfoods.pk/storage/images/product/oil-box.jpg"},
+
+                {n: "Basmati Rice", p: 400, o: 450, img: "https://pngfile.net/files/preview/800x800/21590765524t6gwu0mbjaqnx5cnnjxhrorha2kftjc2ogwtgizsfmt5hamj3iknuposmgogdxpavnqq2iycs7diuqzgf3dfmbgozbt5omuon1gs.png"},
+
+                {n:"Achaar", p:600, o:50, img:"https://satvyk.com/cdn/shop/files/MangoPickle_4d63df66-30dd-4aa3-ad95-60182a0b93ba.png?v=1751528003"},
+
+                {n: "Mineral Water 6-Pack", p: 400, o: 500, img: "https://www.shutterstock.com/image-illustration/pet-packed-bottled-water-wrapped-260nw-602482094.jpg"},
+
+                {n:"Cheddar cheese",p:150, o: 450, img:"https://cdn.mealswithkraft.com/4a7ef7/globalassets/products/kraft-blocks-500g-e.png"},
+
+                {n:"Lentils bundle", p:650, o:450, img:"https://thegymkitchen.com/cdn/shop/files/Resized_Bundle_Final.jpg?v=1731585097"},
+
+                {n:"Dawn bread", p:250, o: 450, img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt-SdJWZA4fjEVxSJjcmyrt_Xo6pa1AenMww&s" },
+
+                {n:"Olphers milk", p:450, o: 450, img:"https://cdn.bazaar.technology/live/images/product/a9b15677-aced-4fe3-be54-45fce142a81a.jpg"},
+
+                {n:"Butter", p:200, o: 450, img:"https://www.allrecipes.com/thmb/YEHvUygNdvsUwzKttGh314d9n1M=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/sticks-of-butter-photo-by-twoellis-GettyImages-149134517-resized-3911123142a141eca2340a4bb63e0869.jpg"},
+
+                {n:"Sugar", p:780, o:500, img:"https://i.pinimg.com/236x/d6/1b/27/d61b27221d2a09b784c9321d09f7b2a5.jpg"},
+
+                {n:"Lipton Tea", p:660, o:500, img:"https://lahorebasket.com/cdn/shop/files/lipton-yellow-label-tea-pouch-900-gm-772657.jpg?v=1737618185"},
+
+                {n:"Milkpack Cream", p:430, o:500, img:"https://cdn.mafrservices.com/sys-master-root/h0e/hde/29181474537502?im=Resize=376"},
+
+                {n:"Eggs", p:300, o:450, img:"https://img.freepik.com/free-photo/raw-chicken-eggs-egg-box-white-surface_114579-53521.jpg?semt=ais_hybrid&w=740&q=80"}
+           ],
+
+       "Snacks": [
+              
+
+              {n:"Gummy bear jar", p:250, o:50, img:"https://m.media-amazon.com/images/I/41JNjCIguQS.jpg"},
+
+                {n:"Ice candy",p:300, o:50, img:"https://images.yummy.ph/yummy/uploads/2016/04/1604_summericecandy-640-1.jpg"},
+
+               {n:"Bsicuits box", p:400, o:50, img:"https://www.bestofbritish.com.au/wp-content/uploads/2020/09/95210bc13c507e6a99ecc881753373f16ca501ff.jpg"},
+
+                {n:"Cupcakes", p:200, o:50, img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJUwNFCgG8VNVP9NHSB5esL0Bt_DWF4yDv_g&s"},
+
+                 {n:"Donuts", p:150, o:50, img:"https://cdn.britannica.com/38/230838-050-D0173E79/doughnuts-donuts.jpg"},
+
+                {n:"Namkeen", p:670, o:50, img:"https://m.media-amazon.com/images/I/61WgwcmzyZL._AC_UF894,1000_QL80_.jpg"},
+
+                {n:"Lays packets", p:300, o:50, img:"https://thumbs.dreamstime.com/b/poznan-poland-oct-packets-lay-s-potato-chips-popular-american-brand-founded-owned-pepsico-packets-lays-105763625.jpg"},
+
+                {n:"Samyang carbonara", p:400, 0:50, img:"https://www.anaan.pk/cdn/shop/files/SamyangCarbonara.png?v=1683620322"},
+
+                {n:"Frozen food", p:890, o:50, img:"https://sbstore.com.pk/public/uploads/all/0FBzUKX14UgS8s12fBNwck2si3wqgordUZS90tsw.webp"},
+
+               {n: "Doritos", p: 220, o: 250, img: "https://belairstore.com/wp-content/uploads/2023/08/02840001654.webp"},
+
+              {n: "Pepsi Can Bundle", p: 550, o: 700, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTwjMZEz6SGDIrpBaeyJ1MHyxPey2G8YM13Q&s"},
+
+                {n: "Knorr Noodles", p: 200, o: 70, img: "https://i.ebayimg.com/images/g/tbcAAOSw~kVnWJmF/s-l1200.jpg"},
+
+               {n: "Chocolate Box", p: 500, o: 650, img: "https://m.media-amazon.com/images/I/71dJDcAxEpL._AC_UF894,1000_QL80_.jpg"},
+
+              {n: "Chilli milli", p: 250, o: 60, img: "https://m.media-amazon.com/images/I/61tcKDaUzVL._AC_UF1000,1000_QL80_.jpg"},
+
+               {n: "Ice Cream Box", p: 400, o: 550, img: "https://media.gettyimages.com/id/1279372828/photo/ice-cream-jar-with-4-flavors-strawberry-vanilla-chocolate-and-flakes.jpg?s=612x612&w=gi&k=20&c=M_oXzMHOIg9k9iOOZSvR18ErEEdxD3oInu12FMFEFF4="},
+
+              {n: "Dairy milk", p: 350, o: 170, img: "https://lahorebasket.com/cdn/shop/files/cadbury-dairy-milk-chocolate-20-mini-bars-pouch-427406.jpg?v=1737617334"},
+
+             {n: "Jellies", p: 200, o: 80, img: "https://cdn.metro-online.com/-/media/Project/MCW/PK_Metro/Level-1/Jellies-and-custards.jpg?h=464&iar=0&w=1392&rev=25d25cb78a8743c7b846a28d67112c4c&hash=EFEE5B9D0FA44558C4E1B43DA43E0DEA"},
+
+            {n: "Ice cream", p: 300, o: 100, img: "https://res.cloudinary.com/vistaprint/images/w_1024,h_600,c_scale/f_auto,q_auto/v1704768692/ideas-and-advice-prod/en-us/105451463/105451463.jpeg?_i=AA"},
+
+            {n: "Juice", p: 350, o: 50, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToOHVtWhE2SfBB2Vj8i2CBZEU4vhzCdwZ23Q&s"},
+
+            {n:"Indomie noodles", p:300, o:50, img:"https://indomiedirect.co.uk/cdn/shop/products/Indome_chicken_1200x.png?v=1564633720"},
+
+            {n:"Chocolates", p:200, o:50, img:"https://sendgiftkarachi.com/wp-content/uploads/2025/06/images-60.jpeg"},
+
+            {n:"7Up", p:250, o:50, img:"https://www.shutterstock.com/image-photo/selangormalaysia1642024-7-seven-american-brand-260nw-2450075273.jpg"},
+
+            {n:"Cocacola", p:250, o:50, img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlVgwa8zJhTL9xemPgUd1rimGJMelr31hXFA&s"},
+
+            {n:"Minute maid juice", p:300, 0:50, img:"https://www.anytimecoffee.com/prod_images_large/C3643C21-D196-B855-B62BED87898ED0B9.jpg"}
+
+               ],
+
+      "Beauty & Accessories": [
+          
+
+ {n: "Elite Concealer", p: 1200, o: 1800, img: "https://bbabysuleman.com/cdn/shop/files/2_Ivory_23d2821d-a1fb-405f-804c-3292b9d30d5d.jpg?v=1770633040&width=1946"},
+
+ {n:"Hairbrush", p:250, o:1800, img:"https://www.givemecosmetics.com/cdn/shop/files/the-hairbrush-collectionhair-gift-sets-292528.jpg?v=1713970276"},
+
+ {n: "Volume Mascara", p: 900, o: 1300, img: "https://www.heygirl.pk/cdn/shop/files/20230524-Essence5352_500x500_crop_center_e090f7b0-5b1c-4a0c-b09e-4e40f614194f.jpg?v=1726060261"},
+
+ {n:"Bracelet", p:650, o:1300, img:"https://images.meesho.com/images/products/396601863/ykktz_512.webp?width=512"},
+
+ {n: "Nude Lipstick", p: 750, o: 1100, img: "https://image-cdn.ubuy.com/12-colors-nude-liquid-lipstick-makeup/400_400_100/68f67950dffbb00d1b098db4.jpg"},
+
+{n: "Blush Pink", p: 600, o: 900, img: "https://thepetalsbeauty.com/cdn/shop/files/IMG_8109.heic?v=1760465490&width=1080"},
+
+{n: "Brush Set", p: 1500, o: 2000, img: "https://edesire.pk/cdn/shop/files/EB4C0B65-06C8-4FA2-8EFC-0E34C5DEE03B.jpg?v=1749923767&width=1200"},
+
+{n:"Rings", p:2000, o:2000, img:"https://mysmartbazaar.com/cdn/shop/files/JG-PC-RNG-2780-F3.jpg?v=1730910996&width=800"},
+
+ {n: "Primer", p: 1100, o: 1400, img: "https://media.allure.com/photos/687ea20e784946d512a18ce5/3:2/w_4050,h_2700,c_limit/7.21_ALL_Best-Primers-For-Oily-Skin.jpg"},
+
+  {n:"Hairclips", p:200, o:50, img:"https://m.media-amazon.com/images/I/91b7lLP3n+L.jpg"},
+
+  {n:"Hairdryer", p:2500, o:50, img:"https://aiksow.pk/wp-content/uploads/2023/09/New-5-In-1-Electric-Hair-Dryer-Hot-Air-Brush-Multifunctional-Hair-Straightener-Negative-Ion-Curler.jpg_640x640-1.webp"},
+
+ {n:"Rollers", p:780, o:50, img:"https://m.media-amazon.com/images/I/71eSAjaFupL._AC_UF1000,1000_QL80_.jpg"},
+
+ {n: "Foundation", p: 2500, o: 3000, img: "https://missrose.pk/cdn/shop/files/strongcoverliquidfoundation-1809-09.jpg?v=1757405824"},
+
+ {n:"Cream",p:250, o:50, img:"https://ponds.in/cdn/shop/collections/Creams_Gels.png?v=1720705369"},
+
+ {n: "Eyeliner", p: 900, o: 1200, img: "https://lakyoubeauty.pk/cdn/shop/files/LB-42.jpg?v=1702829068"},
+
+ {n:"Hair scrunchie", p:200, 0:50, img:"https://beyondscrunchies.com/cdn/shop/files/bears-bows-printed-silk-scrunchie-875114.jpg?v=1738398298&width=1080"},
+
+{n: "Eye lashes", p: 700, o: 1000, img: "https://img.drz.lazcdn.com/static/pk/p/f15a04db0ffcb5f82d23c6961ffa1f45.png_720x720q80.png"},
+
+ {n: "Full Makeup Bag", p: 4500, o: 6000, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyGcIdmwalv9qzmKGdiL1ejgf87L4TWWfzLQ&s"},
+
+ {n:"Beauty blender", p:300, o:6000, img:"https://m.media-amazon.com/images/I/81rh34cz3gL._AC_UF1000,1000_QL80_.jpg"},
+
+{n:"Highlighter", p:350, o:6000, img:"https://www.maybelline.com/-/media/project/loreal/brand-sites/mny/americas/us/face-makeup/contouring/modules/product-grid/chrome_texture1.jpg?rev=75151a2e13484036ae7fd8254e7b710f"},
+
+ {n:"Eyeshadow Palette", p:400, o:6000, img:"https://img.drz.lazcdn.com/static/pk/p/74fd7f293cb9d53e3f24582084b60507.jpg_960x960q80.jpg_.webp"},
+
+ {n:"Setting spray", p:350, o:6000, img:"https://media.allure.com/photos/68c1efbf1ef0c5636dbc41d9/1:1/w_2700,h_2700,c_limit/9.5_ALL_Best-Setting-Sprays.jpg"},
+
+ {n:"Makeup remover", p:400, o:6000, img:"https://cdn.thewirecutter.com/wp-content/media/2025/09/BEST-MAKEUP-REMOVER-SUB-2048px-8054.jpg?auto=webp&quality=75&width=1024"},
+
+  {n:"Clips", p:150, o:50, img:"https://rukminim2.flixcart.com/image/480/640/xif0q/hair-accessory/t/p/g/printed-tic-tac-hair-pins-kid-girls-snap-hair-clips-multi-original-imagsffuygypp7eh.jpeg?q=90"},
+
+  {n:"Sunglassess kit", p:1200, o:50, img:"https://www.wmpeyewear.com/cdn/shop/files/Mens-kit-02-brw-closedcopy.webp?v=1769054813&width=1920"},
+
+ {n:"Facewash", p:300, o:6000, img:"https://hairenergyofficial.com/cdn/shop/collections/Face-Wash.webp?v=1771583384"}
+
+     ],
+           
+
+
+
+
+
+
+            "Fresh Vegetables": [
+
+            {n: "Red Tomatoes", p: 240, o: 180, img: "https://mucci-production-user-uploads-bucket.s3.amazonaws.com/images/sweet-grape_2lb-clam.original.png"},
+
+             {n: "Organic Spinach", p: 250, o: 70, img: "https://img.freepik.com/premium-photo/spinach-leaves-plastic-box-white-background_51524-24840.jpg"},
+
+              {n: "Potatoes", p: 280, o: 100, img: "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/0bdc4369-e1c0-47d0-905a-2b46ded7e84e-retina-large.png"},
+
+               {n: "Peppers", p: 240, o: 60, img: "https://fieldandforageseedco.com/cdn/shop/files/Bell8.jpg?v=1744927880"},
+
+              {n: "Organic Carrots", p: 280, o: 100, img: "https://images.albertsons-media.com/is/image/ABS/960169975-ECOM?$ng-ecom-pdp-desktop$&defaultImage=Not_Available"},
+
+               {n: "Lady Finger (1kg)", p: 320, o: 150, img: "https://www.kroger.com/product/images/large/front/0004525514598"},
+
+               {n: "Cabbage ", p: 300, o: 400, img: "https://thumbs.dreamstime.com/b/display-freshly-packaged-red-cabbage-supermarket-refrigerated-section-close-up-captures-freshness-packaged-red-391131324.jpg"},
+
+               {n: "Cucumber", p: 150, o: 200, img: "https://prod-waitrose.azureedge.net/media/cache/77/4d/774d365dc5f51d102c35b412edd91665.jpg"},
+
+               {n: "Onions (1kg)", p: 200, o: 250, img: "https://cdn.mafrservices.com/pim-content/UAE/media/product/2262552/1767780000/2262552_main.jpg?im=Resize=400"},
+
+                {n: "Garlic ", p: 150, o: 400, img: "https://i5.walmartimages.com/seo/Peeled-Garlic-3-lbs_0049d18f-2e0f-432f-8f22-1ef18156843a.1fbc356b902a7411f41911b95513bc46.jpeg"},
+
+                {n:"Ginger", p:250, o:400, img:"https://www.instacart.com/image-server/1864x1864/www.instacart.com/assets/domains/product-image/file/large_b2026f2b-f24b-4ac2-a784-d74957177a8b.jpg"},
+
+                {n:"Brocolli", p:250, o:400, img:"https://i5.walmartimages.com/seo/Great-Value-Frozen-Broccoli-Florets-12-oz-Steamable-Bag_c6e47501-d339-4baa-ac33-94518223ff3b.e6736cdc6c8437702d6a2f6db2d243c0.jpeg?odnHeight=328&odnWidth=328&odnBg=FFFFFF"},
+
+                {n:"Vegetable tray", p:300, o:400, img:"https://imgix.bustle.com/uploads/image/2020/1/29/948121b8-9d84-4ddc-86ff-c53d5744e5d5-veggie-tray.jpeg?w=330&h=330&fit=crop&crop=faces&dpr=2"},
+
+                {n:"Peas", p:250, o:400, img:"https://thumbs.dreamstime.com/b/fresh-peas-packed-store-box-white-isolated-background-53279677.jpg"},
+
+                {n:"Mashroom", p:250, o:400, img:"https://images.albertsons-media.com/is/image/ABS/960039017-C1N1?$ng-ecom-pdp-desktop$&defaultImage=Not_Available"}
+
+
+
+
+
+
+
+            ],
+
+
+            "Fresh Fruits":[
+
+            {n:"Apple", p:250, o:500, img:"https://iororwxhpqnill5p-static.micyjz.com/cloud/lrBppKrolpSRpkprijrijq/product-ab06.jpg"},
+
+            {n:"Coconut", p:1500, o:500, img:"https://freshbasket.com.pk/cdn/shop/files/freshcutcoconut_9d04828e-01f7-4069-8bc6-9f1bc8e4eda8.jpg?v=1721714664"},
+
+            {n:"Rasberries", p:450, o:500, img:"https://www.shutterstock.com/image-photo/raspberry-plastic-box-packaging-template-600nw-2195371095.jpg"},
+
+            {n:"Avacado", p:1500, o:500, img:"https://catalog.sixty60.co.za/v2/files/699d45f761ac395910fdd45b?width=1440&height=1440"},
+
+            {n:"Strawberry", p:350, o:500, img:"https://thumbs.dreamstime.com/b/strawberries-packaging-white-background-refrigerated-fresh-strawberry-fruits-plastic-box-packaging-white-background-111544174.jpg"},
+
+            {n:"Green Apple", p:250, o:500, img:"https://palmyraorders.com/cdn/shop/files/apple-sukari-packet-organic.jpg?v=1759666534&width=1000"},
+
+            {n:"White Strwaberries", p:1100, o:500, img:"https://preview.redd.it/white-strawberries-produce-v0-2to5oq4r3sde1.jpg?width=640&crop=smart&auto=webp&s=b842b4d3b906e4dc7bfee8071fb2ff9b4acfc204"},
+
+            {n:"Blue Berries", p:350, o:500, img:"https://www.shutterstock.com/image-photo/125gram-box-fresh-blueberries-on-260nw-2520630193.jpg"},
+
+            {n:"Dragonfruit", p:1200, o:500, img:"https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/1ad2b134f5278e1c1fe93d543b51c380"},
+
+            {n:"Watermelon", p:550, o:500, img:"https://bf1af2.akinoncloudcdn.com/products/2024/09/27/164148/522e8137-a046-4afa-8ce2-801de634bdc1_size256_cropCenter.jpg"},
+
+            {n:"Grapes", p:550, o:500, img:"https://bahla.grandhyper.com/image/cache/catalog/omanImg/VEG/991262-1000x1000.png"},
+
+            {n:"Kiwi", p:400, o:500, img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwLibVZaFhbg61Bhqdj2tyRF9vA3jHhWtCmA&s"},
+
+            {n:"Banana", p:450, o:500, img:"https://www.shutterstock.com/image-photo/small-bananas-plastic-box-packaging-260nw-1301283370.jpg"},
+
+            {n:"Pineapple", p:1100, o:500, img:"https://i5.walmartimages.com/seo/Marketside-Pineapple-32-oz_b625a587-f2eb-4d0d-bb2c-d22750a711da.50f2b5a501e70bc4803f9f313d1733eb.jpeg"},
+
+            {n:"Pomegranate", p:1300, o:500, img:"https://i5.walmartimages.com/asr/3da99db7-0783-4e17-a1cb-f096448d86b2_1.0462685951525c20b10be672e64a437e.jpeg"}
+
+
+
+
+
+
+            ],
+
+
+
+
+
+
+
+            "Chicken & Meats": [
+
+              {n: "Fresh Mutton Pieces", p: 2000, o: 2500, img: "https://nizamifarms.com/cdn/shop/files/Mutton-Shoulder-Dasti.png?v=1700051443"},
+
+                {n: "Boneless Chicken", p: 1200, o: 1500, img: "https://images.cdn.saveonfoods.com/zoom/00061951104834.jpg"},
+
+            {n: "Lamb Pieces", p: 1100, o: 1300, img: "https://farmerbutcher.com.au/wp-content/uploads/2024/07/LambCutlets1.jpg"},
+
+            {n: "Whole Chicken", p: 750, o: 900, img: "https://www.omidmart.pk/images/product_gallery/1727869854_Whole_Chicken_Without_Skin.jpeg"},
+
+             {n: "Mutton Leg", p: 2200, o: 2500, img: "https://nizamifarms.com/cdn/shop/files/rn-image_picker_lib_temp_704e0da1-e01d-496d-9248-9b8ca7553cf8.jpg?v=1736097203&width=1445"},
+
+                {n:"Shrimp", p:600, o:2500, img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpCZsC_fIElE7o3lRRx-cfZ9p9HmY_usGmGQ&s"},
+
+                {n:"Marinated chicken wings", p:400, o:2500, img:"https://thumbs.dreamstime.com/b/raw-spicy-chicken-wings-grilling-transparent-plastic-box-isolated-white-background-224076854.jpg"},
+
+              {n: "Beef Mince (Keema)", p: 900, o: 1100, img: "https://thumbs.dreamstime.com/b/raw-ground-meat-plastic-box-isolated-white-background-212668516.jpg"},
+
+              {n:"Salmon", p:560, o:1100, img:"https://i5.walmartimages.com/seo/Marketside-Skin-On-Atlantic-Salmon-Fillets-0-70-1-25-lb_f7acb3fd-24dc-4530-903f-cd8f43474697.64276d81267cf4d465ac3a80fd2b6471.jpeg"},
+
+               {n: "Chicken Wings", p: 500, o: 650, img: "https://www.meatinthebox.com/wp-content/uploads/2022/03/Chicken-Wings-263x324-1.jpg"},
+
+                {n:"Fish", p:800, o:650, img:"https://www.shutterstock.com/image-photo/japanese-fresh-fishes-styrofoam-box-260nw-2521773959.jpg"}
+           ]
+
+        };
+
+
+
+        const cuisines = [
+
+            { name: "Coffee", img: "https://img.freepik.com/free-photo/flat-lay-grain-food-assortmet-with-coffee-milk-plain-background_23-2148267628.jpg?semt=ais_rp_50_assets&w=740&q=80" },
+
+            { name: "Dessert", img: "https://st5.depositphotos.com/1000589/69553/i/450/depositphotos_695538336-stock-photo-valentines-day-dessert-mothers-day.jpg" },
+
+            { name: "Chowmein", img: "https://static.vecteezy.com/system/resources/thumbnails/074/299/132/small/assortment-of-asian-food-noodles-bao-buns-spring-rolls-curry-rice-fries-photo.jpg" },
+
+            { name: "Tikka", img: "https://recipes-nz.b-cdn.net/a030d0f69470a65834e95d2b9b96bf1727c77194-1400x788.jpg?auto=format&fit=max&q=75&w=700" }
+
+        ];
+
+
+
+        const itemData = {
+
+            "Coffee": [
+
+                {n: "Espresso", p: 450, img: "https://staresso.com/cdn/shop/articles/difference_between_espresso_and_cappuccino.png?v=1721125844"},
+
+                {n: "Doppio", p: 500, img: "https://media.timeout.com/images/105856327/image.jpg"},
+
+                {n:"Blueberry Muffins", p:320, o:850, img:"https://dearcrissy.com/wp-content/uploads/2016/08/blueberry-muffins-lemon-glaze-26.jpg"},
+
+                {n:"Chocolate Croissant",p:250, o:850, img:"https://www.homemadeinterest.com/wp-content/uploads/2021/10/Easy-Chocolate-Croissant_IG-3.jpg"},
+
+                {n:"Iced Freddo", p:550, o:850, img:"https://i0.wp.com/www.blumkaffee.ch/wp-content/uploads/2021/07/eiliv-sonas-aceron-_tSgUmeYMm8-unsplash-scaled.jpg"},
+
+                {n: "Ristretto", p: 480, img: "https://www.coffeebeancorral.com/blog/image.axd?picture=/pexels-di-bella-coffee-1233528.jpg"},
+
+                {n:"Red Eye", p:660, o:850, img:"https://mywirsh.com/cdn/shop/articles/Red_Eye_Coffee.jpg?v=1685514470"},
+
+                {n: "Lungo", p: 520, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-F_L2OmJgip6-TNMg7KXRZRlbSq22MVoG-g&s"},
+
+                {n:"Chocolate Muffin", p:300, o:850, img:"https://recipesblob.oetker.co.uk/assets/2b4bf2d2b74a47929199a9666f3117b9/1272x764/dubai-chocolate-muffins.webp"},
+
+                {n:"Nitrocold Brew", p:660, o:850, img:"https://www.frontrangefed.com/wp-content/uploads/2023/10/Nitro-vs-cold-brew-featured.jpg"},
+
+                {n: "Americano", p: 550, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQP7PzXpj11ISpb2pI5WjxOaFayqiv2w4qZxA&s"},
+
+                {n: "Latte", p: 650, img: "https://images.unsplash.com/photo-1521302080334-4bebac2763a6?w=400"},
+
+                {n:"Fresh Croissants", p:300, o:850, img:"https://delishglobe.com/wp-content/uploads/2024/11/Croissants-article.png"},
+
+                {n: "Cappuccino", p: 650, img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400"},
+
+                {n: "Mocha", p: 750, img: "https://www.homegrounds.co/wp-content/uploads/2022/04/mocha-coffee-with-syrup-topping.webp"},
+
+                {n: "Cold Brew", p: 700, img: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=400"},
+
+                {n: "Frappe", p: 800, img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400"},
+
+                {n:"Cortado Coffee", p:550, o:850, img:"https://sprudge.com/wp-content/uploads/2016/02/Sprudge-EightfoldCoffee-TatianaErnst-Eightfold-cortado-.jpg"}
+
+            ],
+
+            "Dessert": [
+
+            {n:"Sweet Delight", p:1200, o:850, img:"https://givopoly.com/cdn/shop/files/0KmP8zm8ZY.jpg?v=1768332382"},
+
+               {n:"Triffle", p:660, o:850, img:"https://www.mybakingaddiction.com/wp-content/uploads/2024/07/close-up-strawberry-trifle.jpg"},
+
+                {n:"Crunch Bitebox", p:2000, o:850, img:"https://thesweetblend.com/cdn/shop/products/make-your-own-crunch-box-20-pieces-crunch-20-pieces-choice-of-flavour-500-gms-20-pcs-138585.jpg?v=1656923986"},
+
+                {n: "Tiramisu", p: 950, o:850, img: "https://www.julieseatsandtreats.com/wp-content/uploads/2019/11/Tiramisu-Recipe-2-of-2.jpg"},
+
+                {n: "Baklava", p: 1200, o:850, img: "https://images.arla.com/recordid/12ED0E94-1B35-4E3D-9BE8917DDC2B12A8/picture.jpg?width=1200&height=630&mode=crop&format=jpg"},
+
+                {n:"Gajar k halwa", p:1500, o:850, img:"https://sandhyahariharan.co.uk/wp-content/uploads/2023/11/carrot-halwa-jars-2-1.jpg"},
+
+                {n:"Methai Box", p:760, o:850, img:"https://m.media-amazon.com/images/I/71cZvtKKOVL._AC_UF894,1000_QL80_.jpg"},
+
+                {n:"Chocolate cake", p:1500, o:850, img:"https://static01.nyt.com/images/2018/05/13/magazine/13OnDessert/13OnDessert-jumbo-v2.jpg"},
+
+                {n: "Cheesecake", p: 850, img: "https://www.allrecipes.com/thmb/5_r5-GuF1KQxOs2nrW4EF4F-4ak=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/AR-155222-philadelphia-classic-cheesecake-4x3-hero-5e8c2187a57a4016b5934058ad7d9b5e.jpg"},
+
+                {n:"Chocolate Truffle", p:700, o:850, img:"https://www.theslowroasteditalian.com/wp-content/uploads/2025/09/Chocolate-Truffles-SQUARE-500x375.jpg"},
+
+                {n:"Macaron", p:550, o:850, img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRc2Jhf0Fsv9-fYjIbXeV3c_kBv1yHUAEMb-g&s"},
+
+                {n:"Rasgulla", p:550, o:850, img:"https://madhurasrecipe.com/wp-content/uploads/2023/10/Rasgulla-Featured-Image.jpg"},
+
+                {n: "Apple Pie", p: 750, img: "https://www.sipandfeast.com/wp-content/uploads/2025/11/apple-pie-recipe-snippet.jpg"},
+
+                {n:"Brownie", p:600, o:850, img:"https://i.pinimg.com/736x/22/d0/2c/22d02c3cbb0b2ba46f0089b6c94821fa.jpg"},
+
+                {n: "Gulab Jamun", p: 400, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOI8md_xvlHHgDooQE1yr1-w9YmW2ZRIjpJQ&s"},
+
+                {n:"Popsicle", p:550, o:400, img:"https://www.liveeatlearn.com/wp-content/uploads/2019/05/how-to-make-popsicles-homemade-23.jpg"},
+
+                {n:"Rasmalai", p:780, o:850, img:"https://nombeah.com/wp-content/uploads/2025/06/Rasmalai-6.jpg"},
+
+                {n:"Chocolate fudge", p:600, o:850, img:"https://bakingamoment.com/wp-content/uploads/2024/12/IMG_4427-fudge-recipe-1200px.jpg"},
+
+                {n:"Nankhatai", p:550, o:850, img:"https://cookingfromheart.com/wp-content/uploads/2023/01/Nankhatai-Recipe.jpg"}
+
+            ],
+
+            "Chowmein": [
+
+                {n: "Chicken Chow Mein", p: 850, img: "https://christieathome.com/wp-content/uploads/2022/04/Chicken-Chow-Mein-13.jpg"},
+
+                {n: "Beef Chow Mein", p: 1100, img: "https://www.thebewitchinkitchen.com/wp-content/uploads/2023/03/beef-chow-mein-scaled.jpg"},
+
+                {n:"Soysauce Chow Mein", p:1100, o:850, img:"https://www.theminichef.com/wp-content/uploads/2020/11/chicken-chow-mein-1-2.jpg"},
+
+                {n: "Vegetable Chow Mein", p: 750, img: "https://greenbowl2soul.com/wp-content/uploads/2023/03/vegetable-chow-mein.jpg"},
+
+                {n: "Hakka Chow Mein", p: 950, img: "https://pupswithchopsticks.com/wp-content/uploads/hakka-noodles-5.webp"},
+
+                {n:"Shrimp Chow Mein", p:1200, o:850, img:"https://cookingwithlei.com/wp-content/uploads/2024/12/shrimp-chow-mein-7.jpg"},
+
+                {n:"Singaporean Chow Mein", p:1800, o:850, img:"https://images.immediate.co.uk/production/volatile/sites/30/2022/06/Chicken-chow-mein-7aeec1d.png?quality=90&resize=556,505"},
+
+                {n:"Mexican Chow Mein", p:1200, o:850, img:"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgancWIluAxpQ1jTllV1Kl8-XELCoaimcmcwslI7p93--uBZ98T8TsPZTfvFXlCem49H29M81tmedI9TnSxS_2lL2E49HvvAzlOvDgWN-iOUpnMIvu-yMTSTfXotxNBxEYJniQWMbN2wZkk-46LbqnUC1IiXVguwgSgsbqTcWqI2Vf_yRcg8ihp1quW9Q/s16000/a%20pan%20with%20authentic%20chicken%20lo%20mein%20with%20vegetables.jpg"},
+
+                {n:"Chilli Garlic Chow Mein", p:2200, o:850, img:"https://www.whiskaffair.com/wp-content/uploads/2020/02/Chilli-Garlic-Noodles-2-3.jpg"},
+
+                {n:"Chicken Chilli Chow Mein", p:1700, o:850, img:"https://img-global.cpcdn.com/recipes/4f210b27b3128a88/680x781cq80/egg-chowmein-tandoori-chilli-chicken-recipe-main-photo.jpg"},
+
+                {n:"Dry Chicken Chow Mein", p:1700, o:850, img:"https://i.ytimg.com/vi/URc4X-6qVh8/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBSyCl6GLu84iEwArNG7mweBelarQ"},
+
+                {n:"Garlic Chow Mein", p:1700, o:850, img:"https://iheartumami.com/wp-content/uploads/2024/02/Cantonese-chow-mein.jpg"},
+
+                {n:"Cantonese Chow Mein", p:550, o:850, img:"https://takestwoeggs.com/wp-content/uploads/2025/05/Cantonese-Chow-Mein-noodle-pull.webp"}
+
+            ],
+
+            "Tikka": [
+
+                {n: "Chicken Tikka", p: 450, img: "https://www.skinnytaste.com/wp-content/uploads/2025/04/Chicken-Tikka-Kabobs-7.jpg"},
+
+                {n: "Malai Tikka", p: 650, img: "https://nodashofgluten.com/wp-content/uploads/2025/02/Chicken-Malai-Tikka-Recipe-1-683x1024.png"},
+
+                {n: "Mutton Tikka", p: 1400, img: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=400"},
+
+                {n: "Fish Tikka", p: 1200, img: "https://www.funfoodfrolic.com/wp-content/uploads/2016/05/Fish-Tikka-Recipe.jpg"},
+
+                {n:"Achari Paneer Tikka", p:360, o:850, img:"https://www.ruchiskitchen.com/wp-content/uploads/2015/04/Achari-paneer-tikka-recipe-6-500x500.jpg"},
+
+                {n:"Cheesy Tikka", p:1100, o:850, img:"https://d36v5spmfzyapc.cloudfront.net/wp-content/uploads/2019/03/cheesy-chicken-tikka.jpg"},
+
+                {n:"Haryali Tikka", p:1500, o:850, img:"https://spiceandcolour.com/wp-content/uploads/2020/10/DSC_0918-2_editado_blogg.jpg"},
+
+                {n:"Tandoori Tikka", p:390, o:850, img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPRbEqaqZE0a_ii1LXl4xafjJA1uesgA7jGg&s"},
+
+                {n:"Chicken Tikka Boti", p:880, o:850, img:"https://kwalityfoodscorner.com/wp-content/uploads/2024/10/Untitled-design-97.jpg"},
+
+                {n:"Kabab Tikka", p:750, o:850, img:"https://dobbernationloves.com/wp-content/uploads/2022/07/Tandoori-Chicken-Tikka-14.jpeg"},
+
+                {n:"BBQ Chciken Tikka", p:760, o:850, img:"https://static.vecteezy.com/system/resources/previews/043/122/773/large_2x/spicy-bbq-chicken-tikka-boti-kabab-with-fries-and-salad-served-in-dish-isolated-on-red-mat-top-view-on-table-arabic-food-photo.jpg"},
+
+                {n:"Seekh Boti Tikka", p:860, o:850, img:"https://therecipespk.com/wp-content/uploads/2021/01/Seekh-Boti-recipe-by-Chef-Zakir-Masala-TV.jpg"},
+
+                {n:"Kastoori Kabab Tikka", p:660, o:850, img:"https://bakefresh.net/wp-content/uploads/2024/03/IMG_8834-scaled.jpg"},
+
+                {n:"Chicken Turkish Boti", p:670, o:850, img:"https://havelikebabandgril.com.pk/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1760082813-Chicken%20Turkish%20boti.webp&w=3840&q=75"},
+
+                {n:"Kebab Platter", p:1200, o:850, img:"https://www.shutterstock.com/image-photo/indian-pakistani-food-collection-individually-260nw-2280212191.jpg"}
+
+            ]
+
+        };
+
+
+
+        const restaurantDishes = [
+
+            {n:"Pulao", p:550, o:850, img:"https://www.teaforturmeric.com/wp-content/uploads/2022/08/Chicken-Pulao-on-a-platter-500x500.jpg"},
+
+            {n:"Triffle", p:450, o:850, img:"https://www.spendwithpennies.com/wp-content/uploads/2022/05/Trifle-SpendWithPennies-7.jpg"},
+
+            {n: "Garlic Bread", p: 350, img: "https://ichef.bbci.co.uk/food/ic/food_16x9_1600/recipes/classic_garlic_bread_84954_16x9.jpg"},
+
+            {n:"Qorma", p:560, o:850, img:"https://spicecravings.com/wp-content/uploads/2017/12/Lamb-Korma-New-2.jpg"},
+
+            {n:"Creamy Pizza", p:1200, o:850, img:"https://maverickfoodblog.wordpress.com/wp-content/uploads/2020/11/img_20201102_181033_835514867252.jpg"},
+
+            {n: "French Fries", p: 400, img: "https://thecleaneatingcouple.com/wp-content/uploads/2019/05/healthy-french-fries-1-798x1200.jpg"},
+
+            {n:"Garlic Naan", p:550, o:850, img:"https://signatureconcoctions.com/wp-content/uploads/2025/02/Instant-Cottage-Cheese-Naan-5-scaled.jpg"},
+
+            {n:"Chicken Karahi", p:550, o:850, img:"https://images.immediate.co.uk/production/volatile/sites/30/2024/12/Chicken-Karahi-847828f.jpg"},
+
+            {n: "Chicken Wings", p: 850, img: "https://kikifoodies.com/wp-content/uploads/2025/02/ET5B3839.jpeg"},
+
+            {n:"Chicken Handi", p:660, o:850, img:"https://cdn-food.tribune.com.pk/gallery/ts73YmK9kP77XcWOR2vRAsrRh6HyLjpP4bxJYucS.jpeg"},
+
+            {n: "Spring Rolls", p: 450, img: "https://ourlittlenook.com/wp-content/uploads/2021/01/IMG_0243-2-1080x1062.jpg"},
+
+            {n: "Mozzarella Sticks", p: 750, img: "https://carlsbadcravings.com/wp-content/uploads/2025/01/Mozzarella-Sticks-18b.jpg"},
+
+            {n: "Beef Burger", p: 1200, img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400"},
+
+            {n: "Chicken Alfredo Pasta", p: 1450, img: "https://www.chewoutloud.com/wp-content/uploads/2024/08/Healthy-Chicken-Alfredo-Vertical.jpg"},
+
+            {n: "Fish and Chips", p: 1600, img: "https://www.thisvivaciouslife.com/wp-content/uploads/2024/03/IMG_6159-683x1024.jpg"},
+
+            {n: "Grilled Steak", p: 2800, img: "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=400"},
+
+            {n:"Chicken Manchurain", p:770, o:850, img:"https://recipe52.com/wp-content/uploads/2022/01/Chicken-Manchurian-1200-3.jpg"},
+
+            {n:"Nihari", p:770, o:850, img:"https://images.immediate.co.uk/production/volatile/sites/30/2024/12/Nihari-2c750c0.jpg?quality=90&resize=708,643"},
+
+            {n: "Chicken Biryani", p: 650, img: "https://www.cubesnjuliennes.com/wp-content/uploads/2020/07/Chicken-Biryani-Recipe.jpg"},
+
+            {n: "Butter Chicken", p: 1200, img: "https://masalaandchai.com/wp-content/uploads/2022/03/Butter-Chicken.jpg"},
+
+            {n: "Club Sandwich", p: 850, img: "https://cdn7.kiwilimon.com/recetaimagen/38989/640x640/50344.jpg.jpg"},
+
+            {n: "Lasagna", p: 1550, img: "https://asimplepalate.com/wp-content/uploads/2024/05/Lasagna-Bolognese-scaled.jpg"},
+
+            {n:"Beef Biryani",p:450, o:850, img:"https://www.a2zshoppy.com/uploads/media/2025/northindianbeefbiryani_a2z_shoppy.jpg"},
+
+            {n:"Nihari", p:770, o:850, img:"https://www.jbfoods.pk/cdn/shop/products/ShahiHaleemTin-BeefHaleem-BeefHaleemCan-TinPacked-NetWeight800GramsCanned-ReadyToEat-TastyFood1.jpg?v=1671447717"},
+
+            {n: "Pad Thai", p: 1100, img: "https://www.recipetineats.com/tachyon/2020/01/Chicken-Pad-Thai_9-SQ.jpg?resize=500%2C500"},
+
+            {n:"Kabab", p:450, o:850, img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR93N09U6Gm5SDMgUhc4rhO0LhR0C-HAS-qog&s"},
+
+            {n:"Makhni", p:550, o:850, img:"https://myfoodstory.com/wp-content/uploads/2018/08/Dal-Makhani-New-3.jpg"},
+
+            {n: "Tacos", p: 950, img: "https://www.thecookingtwins.com/wp-content/uploads/2025/09/authentic-mexican-ground-beef-taco-recipe-featured.webp"},
+
+            {n:"Nali Biryani", p:660, o:850, img:"https://foodfusion.com/wp-content/uploads/2018/07/Nalli-Biryani-Recipe-by-Food-fusion-4.jpg?v=1587764721"},
+
+            {n: "Ramen", p: 1300, img: "https://images.themodernproper.com/production/posts/2022/EasyCurryRamen-_7.jpg?w=1200&h=1200&q=60&fm=jpg&fit=crop&dm=1747762318&s=803d88962aaa9940c70fcbc93ec1de87"},
+
+            {n: "Lamb Karahi", p: 2400, img: "https://rookiewithacookie.com/wp-content/uploads/2020/03/IMG_2108-1.jpg"},
+
+            {n:"Kheer", p:660, o:850, img:"https://shivanilovesfood.com/wp-content/uploads/2024/01/Creamy-Kheer-4.jpg"},
+
+            {n: "Vegetable Stir-Fry", p: 750, img: "https://joyfoodsunshine.com/wp-content/uploads/2021/05/stir-fry-vegetables-recipe-8.jpg"},
+
+            {n:"Fried Rice", p:550, o:850, img:"https://www.spiceupthecurry.com/wp-content/uploads/2015/04/veg-fried-rice-1.jpg"},
+
+            {n:"Beef Chilli Rice", p:650, o:850, img:"https://res.cloudinary.com/hellochef/image/upload/c_fit/q_auto/dpr_auto/eukzefvlm3ww7q24lxef?_a=E"},
+
+            {n:"Fish Curry", p:770, o:850, img:"https://www.teaforturmeric.com/wp-content/uploads/2023/06/Fish-Curry-Recipe.jpg"},
+
+            {n:"Simple Naan", p:150, o:850, img:"https://media.chefdehome.com/750/0/0/baked-naan/easy-homemade-oven-baked-naan-chefdehome-5.jpg"}
+
+        ];
+
+
+
+       const cityDishes = [
+    {n: "Sindhi Biryani", p: 450, img: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=400"},
+    {n: "Nihari", p: 600, img: "https://static.tossdown.com/images/2e092d5f-220b-43d8-bab7-25dfc4c92d91.webp"},
+    {n:"Shawarma", p:250, o:850, img:"https://www.thelazydish.com/wp-content/uploads/2022/05/cheap-easy-dinner-recipes-for-family-with-kids-from-the-lazy-dish.jpg"},
+    {n:"Pasta", p:260, o:500, img:"https://assets.epicurious.com/photos/5988e3458e3ab375fe3c0caf/1:1/w_2560%2Cc_limit/How-to-Make-Chicken-Alfredo-Pasta-hero-02082017.jpg"},
+    {n:"Fastfood Platter", p:1800, o:500, img:"https://thumbs.dreamstime.com/z/fast-food-platter-burgers-fries-condiments-sides-black-table-390045651.jpg"},
+    {n:"Mandi", p:2200, o:500, img:"https://i0.wp.com/ridanhyd.com.pk/wp-content/uploads/2023/09/m-spicy.png?resize=450%2C450&ssl=1"},
+    {n:"Singaporean Rice", p:1200, o:500, img:"https://www.chocolatesandchai.com/wp-content/uploads/2024/10/Singaporean-Rice-02-edited.jpg"},
+    {n:"Momos", p:550, o:500, img:"https://static01.nyt.com/images/2024/02/09/multimedia/JMTsak-Sha-Momos-jfpg/JMTsak-Sha-Momos-jfpg-mediumSquareAt3X.jpg"},
+    {n: "Haleem", p: 350, img: "https://recipe52.com/wp-content/uploads/2022/04/chicken-haleem-2-1.jpg"},
+    {m:"Samosa", p:350, o:850, img:"https://ministryofcurry.com/wp-content/uploads/2025/08/samosa-6.jpg"},
+    {n:"Jalebi", p:350, o:850, img:"https://greedyeats.com/wp-content/uploads/2024/10/Jalebi-recipe.jpg"},
+    {n:"BBQ Biryani", p:1200, o:500, img:"https://www.foodfusion.com/wp-content/uploads/2019/01/BBQ-tikka-biryani-recipe-by-food-fusion3.jpg?v=1587764107"},
+    {n:"Spicy Pizza", p:1100, o:500, img:"https://miro.medium.com/v2/resize:fit:1400/0*oTfm1pTXLxitHHFy.jpg"},
+    {n:"Aloo Parhata", p:250, o:850, img:"https://www.kingarthurbaking.com/sites/default/files/2025-07/Aloo-Paratha-_2025_Lifestyle_H_2435.jpg"},
+    {n: "Chicken Karahi", p: 1200, img: "https://images.immediate.co.uk/production/volatile/sites/30/2024/12/Chicken-Karahi-847828f.jpg"},
+    {n: "Chapli Kebab", p: 400, img: "https://www.licious.in/blog/wp-content/uploads/2022/12/Shutterstock_154637981-750x750.jpg"},
+    {n:"Burger", p:450, o:500, img:"https://www.bottleneckmgmt.com/wp-content/uploads/2023/08/header-burger-1071x675.jpg"},
+    {n:"Grilled Steak", p:1100, o:850, img:"https://thumbs.dreamstime.com/b/grilled-steak-dinner-elegant-black-plate-side-dishes-beef-meat-roasted-vegetables-carrot-broccoli-glass-red-386920752.jpg"},
+    {n:"Mandi Platter", p:2500, o:500, img:"https://images.deliveryhero.io/image/fd-pk/LH/p62r-listing.jpg"},
+    {n: "Halwa Puri", p: 250, img: "https://bakefresh.net/wp-content/uploads/2023/09/20230902-IMG_6630-scaled.jpg"},
+    {n: "Gol Gappay", p: 200, img: "https://chaiandchurros.com/wp-content/uploads/2021/06/GolGappayPic.jpeg"},
+    {n: "Sooji ka Halwa", p: 500, img: "https://myfoodstory.com/wp-content/uploads/2023/10/Amazing-Sooji-Halwa-1-1.jpg"},
+    {n:"Daal Chawwal", p:650, o:850, img:"https://veganbell.com/wp-content/uploads/2021/09/Dal-Chawal-8.jpg"},
+    {n:"BBQ Platter", p:1900, o:500, img:"https://static.vecteezy.com/system/resources/previews/040/135/059/large_2x/assorted-mix-grills-with-tikka-boti-seekh-kabab-of-chicken-beef-lamb-mutton-bbq-platter-served-in-dish-isolated-on-table-top-view-of-arabian-food-photo.JPG"}
+    
+];
+
+        window.onload = () => {
+
+            renderList('mart-grid', martCats, 'mart');
+
+            renderList('cuisine-grid', cuisines, 'cuisine');
+
+            renderList('top-res-grid', [
+
+                {name:"Kolachi", img:"https://i.pinimg.com/736x/04/dc/9f/04dc9fafbef1f66f5f8b73ccceb5f56e.jpg"},
+
+                {name:"Sultana", img:"https://www.commercialinteriordesign.com/cloud/2022/01/26/sCL2RlBK-Jehangirs-2-1200x900.jpg"},
+
+                {name:"Xander's", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdBXJaxBEAcxk-7Qwz6f1Yf_HkPckPK1RN4g&s"},
+
+                {name:"Dera", img:"https://media-cdn.tripadvisor.com/media/photo-m/1280/14/23/d7/08/photo1jpg.jpg"}
+
+            ], 'res');
+
+            renderCities();
+
+        };
+
+
+
+        function renderList(id, list, cat) {
+
+           const grid = document.getElementById(id);
+
+            list.forEach(item => {
+
+                grid.innerHTML += `<div class="card" onclick="openMenu('${item.name}', '${cat}')"><img src="${item.img}"><div class="card-body"><h3>${item.name}</h3></div></div>`;
+
+            });
+
+       }
+       
+      
+       function renderCities() {
+
+            const grid = document.getElementById('city-grid');
+
+            const cities = ["Karachi", "Lahore", "Islamabad", "Faisalabad", "Quetta", "Peshawar", "Sargodha"];
+
+            cities.forEach(c => {
+
+                grid.innerHTML += `<div class="card city-card" onclick="openMenu('${c}', 'city')"><div class="card-body"><h3>${c}</h3></div></div>`;
+
+            });
+
+        }
+
+      //side bar open krny k liye function
+
+function triggerOrder(name, price) {
+
+    document.getElementById('item-info').innerHTML = `<h3 style="color:#fff;">${name}</h3><h4 style="color:#d4af37;">Rs. ${price}</h4>`;
+
+    document.getElementById('order-sidebar').classList.add('active');
+
+}
+
+
+
+// Order khatam karne ke liye function
+
+function completeOrderNow() {
+
+    let pin = document.getElementById('pincode').value;
+
+    if(pin.length == 4) {
+
+        alert("ORDER COMPLETED! Thank you for choosing Food Manda Elite.");
+
+        location.reload(); // Website reset ho jayegi
+
+    } else {
+
+        alert("Please enter a valid 4-digit PIN");
+
+    }
+
+}
+
+   // dek na krny wala code//
+
+      function openMenu(name, cat) {
+    switchPage('menu-page');
+    document.getElementById('menu-title').innerText = name;
+    const grid = document.getElementById('dish-grid');
+    grid.innerHTML = "";
+    let items = [];
+
+    // --- YAHAN CHANGE HAI ---
+    if (cat === 'mart') items = martitemData[name]; // Mart ke liye martitemData check karega
+    else if (itemData[name]) items = itemData[name]; // Cuisines ke liye
+    else if (cat === 'res') items = restaurantDishes; // Restaurants ke liye
+    else if (cat === 'city') items = cityDishes; // Cities ke liye
+    // ------------------------
+
+    if (items) {
+        items.forEach(it => {
+grid.innerHTML += `<div class="card"><img src="${it.img}"><div class="card-body"><h3>${it.n}</h3><div class="new-price">Rs.${it.p}</div><button class="btn-order" onclick="triggerOrder('${it.n}', '${it.p}')">Order Now</button></div></div>`;
+        });
+    }
+}
+
+   function switchPage(id) {
+
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+
+            document.getElementById(id).classList.add('active-page');
+
+            window.scrollTo(0,0);
+
+        }
+
+        //fazool ki tryy//
+        function toggleCardDetails() {
+    const method = document.getElementById('pay-method').value;
+    document.getElementById('card-details').style.display = (method === 'card') ? 'block' : 'none';
+}
+
+// Ye function apke openMenu ke button click se call hoga
+function triggerOrder(name, price) {
+    document.getElementById('item-info').innerHTML = `
+        <h3 style="color:#fff; margin-bottom:5px;">${name}</h3>
+        <h4 style="color:#d4af37;">Price: Rs. ${price}</h4>
+    `;
+    document.getElementById('order-sidebar').style.right = '0';
+}
+
+function processOrder() {
+    const addr = document.getElementById('order-addr').value;
+    const method = document.getElementById('pay-method').value;
+    const pin = document.getElementById('pincode').value;
+
+    if (!addr) { alert("Please enter delivery address"); return; }
+    if (method === 'card' && pin.length !== 4) { alert("Please enter a valid 4-digit PIN"); return; }
+
+    alert("ORDER CONFIRMED! Redirecting to Live Tracker...");
+    document.getElementById('order-sidebar').style.right = '-400px';
+    showTracker();
+}
+
+function showTracker() {
+    // Hidden pages ko hide karo aur tracker dikhao
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+    const tracker = document.getElementById('tracking-screen');
+    tracker.style.display = 'block';
+    tracker.classList.add('active-page');
+
+    // Bike animation
+    setTimeout(() => {
+        document.getElementById('bike-container').style.left = '80%';
+    }, 500);
+}
+
+function sendMessage() {
+    const input = document.getElementById('user-msg');
+    if (!input.value) return;
+    
+    const chat = document.getElementById('chat-stream');
+    chat.innerHTML += `<div class="msg user">${input.value}</div>`;
+    input.value = "";
+    chat.scrollTop = chat.scrollHeight;
+
+    // Auto reply from rider
+    setTimeout(() => {
+        chat.innerHTML += `<div class="msg rider">Noted. I'll be there in 10 minutes.</div>`;
+        chat.scrollTop = chat.scrollHeight;
+    }, 2000);
+}
+</script>
+
+</body>
+
+</html>
